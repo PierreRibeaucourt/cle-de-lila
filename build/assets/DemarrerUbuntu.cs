@@ -37,6 +37,15 @@ static class DemarrerUbuntu
         Application.EnableVisualStyles();
         if (args.Length > 0 && args[0] == "/firmware")
             return PrepareFirmware(args);
+        if (IsArmPc())
+        {
+            MessageBox.Show(
+                "Ce PC a un processeur ARM (comme les PC « Copilot+ » à puce Snapdragon) : l'Ubuntu de cette clé " +
+                "est fait pour les processeurs Intel et AMD, il ne peut pas démarrer dessus.\n\n" +
+                "Tu peux quand même utiliser le lecteur LILA pour tes fichiers.",
+                Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return 0;
+        }
 
         string state = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Cle de Lila");
         string menuFlag = Path.Combine(state, "echec-demarrage-direct");
@@ -127,6 +136,22 @@ static class DemarrerUbuntu
         Process.Start("ms-settings:recovery");
     }
 
+    // Windows on ARM (e.g. Snapdragon "Copilot+" PCs) runs this program through emulation, but the PC's
+    // firmware only starts ARM boot loaders: the key's x86-64 Ubuntu cannot start there.
+    static bool IsArmPc()
+    {
+        try
+        {
+            ushort process, native;
+            return IsWow64Process2(Process.GetCurrentProcess().Handle, out process, out native) &&
+                   native == 0xAA64;  // IMAGE_FILE_MACHINE_ARM64
+        }
+        catch (EntryPointNotFoundException)  // before Windows 10 1511, which had no ARM64 version
+        {
+            return false;
+        }
+    }
+
     static bool Run(string exe, string arguments)
     {
         try
@@ -162,10 +187,11 @@ static class DemarrerUbuntu
                 throw new Exception("privilege SeSystemEnvironmentPrivilege refused");
             if (test)
                 TestMark(part.Disk, log);
-            if (SecureBootRejectsKey(log))
+            SecureBootState sb = CheckSecureBoot(log);
+            if (sb != SecureBootState.Accepts)
             {
                 if (!test)
-                    ExplainSecureBoot();
+                    ExplainSecureBoot(sb);
                 return Blocked;
             }
             // the mark is a bonus: if the key's last sector cannot be read or written, start anyway
@@ -277,28 +303,45 @@ static class DemarrerUbuntu
         return null;
     }
 
-    // Lila's boot loader (shim) is signed by "Microsoft Corporation UEFI CA 2011". Some PCs (e.g. Lenovo
-    // Secured-core) leave that certificate out of the Secure Boot database until it is allowed in the BIOS.
-    static bool SecureBootRejectsKey(StringBuilder log)
+    // Lila's boot loader (shim, Ubuntu 26.04.1) is signed by "Microsoft Corporation UEFI CA 2011" only.
+    // - NoThirdParty: no Microsoft third-party CA at all (Secured-core PCs, e.g. recent Lenovo): it has to be
+    //   allowed in the BIOS;
+    // - Only2023: only its 2023 successor "Microsoft UEFI CA 2023" (new PCs, or that BIOS option on a recent
+    //   firmware): this shim cannot start until Ubuntu publishes one signed with the 2023 CA, except with
+    //   Secure Boot off.
+    enum SecureBootState { Accepts, NoThirdParty, Only2023 }
+
+    static SecureBootState CheckSecureBoot(StringBuilder log)
     {
         byte[] on = ReadVar("SecureBoot", EfiGlobal);
         byte[] db = ReadVar("db", ImageSecurityDb);
-        bool trusted = db != null && IndexOf(db, Encoding.ASCII.GetBytes("Microsoft Corporation UEFI CA 2011")) >= 0;
-        log.AppendFormat("Secure Boot {0}, db {1} bytes, UEFI CA 2011 {2}\r\n", on == null ? "?" : on[0].ToString(),
-                         db == null ? -1 : db.Length, trusted ? "present" : "absent");
-        return on != null && on[0] == 1 && db != null && !trusted;
+        bool ca2011 = db != null && IndexOf(db, Encoding.ASCII.GetBytes("Microsoft Corporation UEFI CA 2011")) >= 0;
+        bool ca2023 = db != null && IndexOf(db, Encoding.ASCII.GetBytes("Microsoft UEFI CA 2023")) >= 0;
+        log.AppendFormat("Secure Boot {0}, db {1} bytes, UEFI CA 2011 {2}, UEFI CA 2023 {3}\r\n",
+                         on == null ? "?" : on[0].ToString(), db == null ? -1 : db.Length,
+                         ca2011 ? "present" : "absent", ca2023 ? "present" : "absent");
+        if (on == null || on[0] != 1 || db == null || ca2011)
+            return SecureBootState.Accepts;
+        return ca2023 ? SecureBootState.Only2023 : SecureBootState.NoThirdParty;
     }
 
-    static void ExplainSecureBoot()
+    static void ExplainSecureBoot(SecureBootState sb)
     {
-        var answer = MessageBox.Show(
-            "Ce PC bloque toutes les clés Linux : son fabricant a réglé la protection « Secure Boot » au plus strict. " +
-            "Il faut l'autoriser une seule fois, dans le BIOS du PC :\n\n" +
-            "onglet « Security », puis « Secure Boot » : active « Allow Microsoft 3rd Party UEFI CA », " +
-            "puis enregistre avec F10.\n" +
-            "(Sur d'autres marques que Lenovo, l'option s'appelle « Microsoft UEFI CA » ou approchant.)\n\n" +
-            "Si ce PC n'est pas le tien, demande d'abord à son propriétaire.\n\n" +
-            "Redémarrer maintenant dans le BIOS ?",
+        var answer = MessageBox.Show(sb == SecureBootState.Only2023
+            ? "Ce PC n'accepte que les signatures Microsoft les plus récentes (2023), et l'Ubuntu de cette clé " +
+              "est signé avec la précédente (2011) : la protection « Secure Boot » du PC le refuse.\n\n" +
+              "Pour démarrer quand même, il faut désactiver « Secure Boot » dans le BIOS du PC " +
+              "(en général dans l'onglet « Security » ou « Boot »), puis enregistrer avec F10. " +
+              "Une prochaine mise à jour d'Ubuntu réglera ça.\n\n" +
+              "Si ce PC n'est pas le tien, demande d'abord à son propriétaire.\n\n" +
+              "Redémarrer maintenant dans le BIOS ?"
+            : "Ce PC bloque toutes les clés Linux : son fabricant a réglé la protection « Secure Boot » au plus strict. " +
+              "Il faut l'autoriser une seule fois, dans le BIOS du PC :\n\n" +
+              "onglet « Security », puis « Secure Boot » : active « Allow Microsoft 3rd Party UEFI CA », " +
+              "puis enregistre avec F10.\n" +
+              "(Sur d'autres marques que Lenovo, l'option s'appelle « Microsoft UEFI CA » ou approchant.)\n\n" +
+              "Si ce PC n'est pas le tien, demande d'abord à son propriétaire.\n\n" +
+              "Redémarrer maintenant dans le BIOS ?",
             Title, MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
         if (answer != DialogResult.Yes)
             return;
@@ -519,6 +562,8 @@ static class DemarrerUbuntu
     static extern SafeFileHandle CreateFileW(string path, uint access, uint share, IntPtr security, uint disposition, uint flags, IntPtr template);
     [DllImport("kernel32.dll", SetLastError = true)]
     static extern bool DeviceIoControl(SafeFileHandle h, uint code, IntPtr input, uint inputSize, byte[] output, uint outputSize, out uint returned, IntPtr overlapped);
+    [DllImport("kernel32.dll", SetLastError = true)]
+    static extern bool IsWow64Process2(IntPtr process, out ushort processMachine, out ushort nativeMachine);
     [DllImport("kernel32.dll", SetLastError = true)]
     static extern bool SetFilePointerEx(SafeFileHandle h, long distance, IntPtr newPosition, uint method);
     [DllImport("kernel32.dll", SetLastError = true)]
