@@ -25,4 +25,4 @@ Ce dépôt contient la « recette » de la clé, pas la clé elle-même. La copi
 2. Écrire sur la clé depuis Windows, en administrateur : `19_sync_persist.py` (zone cachée seulement) ou `25_final_write.ps1` (tout sauf LILA).
 3. Si Windows propose de **formater** pendant une écriture : toujours **Annuler**.
 
-Chaque démarrage d'Ubuntu modifie la zone cachée (et fait disparaître le message de bienvenue) : la remettre à neuf avec `19_sync_persist.py` avant d'offrir la clé.
+Chaque démarrage d'Ubuntu modifie la zone cachée (et fait disparaître le message de bienvenue) : la remettre à neuf avec `19_sync_persist.py` avant d'offrir la clé, en ajoutant le dernier Mo (`30_add_tail.py`) pour effacer une éventuelle marque de démarrage.
