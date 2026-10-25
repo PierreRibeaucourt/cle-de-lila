@@ -1,0 +1,6 @@
+# The scripts and Ubuntu files run under Linux (WSL, the key): keep LF line endings on every checkout.
+* text=auto eol=lf
+*.exe binary
+*.ico binary
+*.png binary
+*.pdf binary
