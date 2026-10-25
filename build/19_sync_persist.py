@@ -1,10 +1,10 @@
 """Bring the key's hidden persistence area back to the image's content, writing only the chunks that differ
 (e.g. after the key was booted, or after a diff written on top of a key that had diverged). Run elevated:
-  python -I 19_sync_persist.py DIR DISKNUMBER [clean]
+  python -I 19_sync_persist.py DIR DISKNUMBER [clean | lock]
 1. reads the key's area and writes DIR/key_hashes.json (05c_diff.py state format)
 2. waits for DIR/plan_sync/READY, made in WSL by:  05c_diff.py diff IMAGE DIR/key_hashes.json DIR/plan_sync
-   (or 24_plan_full.py, which also rewrites the boot partition: then pass "clean")
-3. runs write_key.py on that plan (noclean unless "clean"); log in DIR/sync.log
+   (or 24_plan_full.py, which also rewrites the boot partition: then pass "lock", or "clean")
+3. runs write_key.py on that plan (noclean, unless "lock" or "clean" is given); log in DIR/sync.log
 """
 import ctypes, ctypes.wintypes as wt, hashlib, json, mmap, os, subprocess, sys, time
 
@@ -60,6 +60,7 @@ for _ in range(1800):
 else:
     log("ERROR no plan after 30 min, nothing written")
     sys.exit(1)
+mode = [] if "clean" in sys.argv[3:] else ["lock"] if "lock" in sys.argv[3:] else ["noclean"]
 r = subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "write_key.py"),
-                    os.path.join(DIR, "plan_sync"), str(DISK), LOG] + ([] if "clean" in sys.argv[3:] else ["noclean"]))
+                    os.path.join(DIR, "plan_sync"), str(DISK), LOG] + mode)
 log(f"write_key exit code {r.returncode}")

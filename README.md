@@ -8,7 +8,8 @@ Ce dépôt contient la « recette » de la clé, pas la clé elle-même. La copi
 
 | Zone | Contenu | Vu par Windows |
 |---|---|---|
-| Partition 1, FAT32 « UBUNTU » (7 Go) | Ubuntu, menu de démarrage « Bienvenue Lila » | oui |
+| Début de la clé (1 Mo) | démarrage « ancien mode » (BIOS/Legacy) : GRUB i386-pc | non |
+| Partition 1, FAT32 « UBUNTU » (7 Go) | Ubuntu, menu « Bienvenue Lila » (UEFI et BIOS) | oui |
 | Partition 2, exFAT « LILA » (75 Go) | fichiers de Lila, « Démarrer sur Ubuntu.exe », LISEZ-MOI, mémo | oui |
 | Zone cachée (32 Go, hors partitions) | la mémoire d'Ubuntu : logiciels, réglages, fichiers | non (jamais de « formater ? ») |
 | Dernier secteur | marque « LILA-ATTEMPT » posée par le .exe, effacée par Ubuntu au démarrage | non |
@@ -22,7 +23,7 @@ Ce dépôt contient la « recette » de la clé, pas la clé elle-même. La copi
 ## Mettre la clé à jour
 
 1. Modifier la copie de référence dans WSL (scripts de `build/`), la tester dans le PC virtuel (`06_vm.sh`, `15_vm_check.sh`…).
-2. Écrire sur la clé depuis Windows, en administrateur : `19_sync_persist.py` (zone cachée seulement) ou `25_final_write.ps1` (tout sauf LILA).
-3. Si Windows propose de **formater** pendant une écriture : toujours **Annuler**.
+2. Écrire sur la clé depuis Windows, en administrateur : `19_sync_persist.py DOSSIER 1` (zone cachée seulement) ou `19_sync_persist.py DOSSIER 1 lock` avec `24_plan_full.py` (tout sauf LILA ; les lecteurs sont verrouillés pendant l'écriture, sans message « formater »).
+3. Si Windows propose quand même de **formater** pendant une écriture : toujours **Annuler**.
 
 Chaque démarrage d'Ubuntu modifie la zone cachée (et fait disparaître le message de bienvenue) : la remettre à neuf avec `19_sync_persist.py` avant d'offrir la clé, en ajoutant le dernier Mo (`30_add_tail.py`) pour effacer une éventuelle marque de démarrage.

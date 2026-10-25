@@ -1,8 +1,12 @@
 """Write the prepared key image (plan.json + data.bin from 05_export.py) to the USB key,
 then read everything back and compare SHA-256 per region. Must run elevated.
 
-usage: python write_key.py PLANDIR DISKNUMBER LOGFILE [noclean]
+usage: python write_key.py PLANDIR DISKNUMBER LOGFILE [noclean | lock]
+  (default) diskpart "clean" first: for a new partition table. Until the MBR is written (last), Windows
+            sees a blank key and may offer to format it: answer Annuler.
   noclean: keep the current partitions (for a plan that only rewrites areas outside them)
+  lock: keep the current partitions; the key's volumes are locked and dismounted while writing, so their
+        content can be rewritten without Windows ever seeing a blank key (no format prompt)
 Safety: refuses unless disk DISKNUMBER is a USB "SanDisk" disk of exactly the planned size,
 and neither a boot nor a system disk.
 """
@@ -37,7 +41,7 @@ if not ("SanDisk" in info["FriendlyName"] and info["Bus"] == "USB" and info["Siz
     fail("disk identity check failed, nothing written")
 
 # --- 2. remove the old partition table (dismounts the FAT32 volume) ----------
-if "noclean" not in sys.argv[4:]:
+if not {"noclean", "lock"} & set(sys.argv[4:]):
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as t:
         t.write(f"select disk {DISK}\nclean\nrescan\n")
     r = subprocess.run(["diskpart", "/s", t.name], capture_output=True, text=True, encoding="cp850")
@@ -67,6 +71,33 @@ def open_disk():
     return h
 
 
+def take_volumes():
+    """"lock": lock (if nothing else has a file open on it) and dismount each of the key's volumes; the
+    handles stay open until the end, so that Windows cannot mount them again while they are rewritten."""
+    ps = f"(Get-Partition -DiskNumber {DISK} | Where-Object DriveLetter).DriveLetter -join ''"
+    letters = subprocess.run(["powershell", "-NoProfile", "-Command", ps],
+                             capture_output=True, text=True, check=True).stdout.strip()
+    handles, n = [], wt.DWORD()
+    for letter in letters:
+        v = k32.CreateFileW(f"\\\\.\\{letter}:", 0xC0000000, 3, None, 3, 0, None)
+        if v == INVALID:
+            fail(f"cannot open volume {letter}: (winerror {ctypes.get_last_error()})")
+        locked = False
+        for _ in range(5):
+            locked = k32.DeviceIoControl(v, 0x90018, None, 0, None, 0, ctypes.byref(n), None)  # FSCTL_LOCK_VOLUME
+            if locked:
+                break
+            time.sleep(0.5)
+        if not k32.DeviceIoControl(v, 0x90020, None, 0, None, 0, ctypes.byref(n), None):  # FSCTL_DISMOUNT_VOLUME
+            fail(f"cannot dismount volume {letter}: (winerror {ctypes.get_last_error()}), nothing written")
+        if not locked:  # a forced dismount closed the other handles: the lock usually works now
+            locked = k32.DeviceIoControl(v, 0x90018, None, 0, None, 0, ctypes.byref(n), None)
+        log(f"volume {letter}: dismounted, {'locked' if locked else 'NOT locked'}")
+        handles.append(v)
+    return handles
+
+
+volumes = take_volumes() if "lock" in sys.argv[4:] else []
 buf = mmap.mmap(-1, CHUNK)  # page-aligned buffer for unbuffered I/O
 addr = ctypes.addressof(ctypes.c_char.from_buffer(buf))
 done_n = wt.DWORD()
@@ -123,7 +154,9 @@ for reg in plan["regions"]:
     match = sha.hexdigest() == reg["sha256"]
     ok &= match
     log(f"verify {reg['name']}: {'OK' if match else 'MISMATCH'}")
-# ask Windows to re-read the new partition table
+# give the volumes back, then ask Windows to re-read the partition table
+for v in volumes:
+    k32.CloseHandle(v)
 k32.DeviceIoControl(h, 0x70140, None, 0, None, 0, ctypes.byref(done_n), None)  # IOCTL_DISK_UPDATE_PROPERTIES
 k32.CloseHandle(h)
 log("RESULT OK" if ok else "RESULT VERIFY FAILED")
