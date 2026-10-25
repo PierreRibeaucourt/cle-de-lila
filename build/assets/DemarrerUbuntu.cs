@@ -15,6 +15,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
+using Microsoft.Win32;
 using Microsoft.Win32.SafeHandles;
 
 [assembly: AssemblyTitle("Démarrer sur Ubuntu")]
@@ -38,9 +39,10 @@ static class DemarrerUbuntu
             return PrepareFirmware(args);
 
         string state = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Cle de Lila");
-        string menuFlag = Path.Combine(state, "demarrage-direct-impossible");
-        // files of the first version, which could wrongly decide that the direct start had failed
-        foreach (var old in new[] { "menu", "essai" })
+        string menuFlag = Path.Combine(state, "echec-demarrage-direct");
+        // files of earlier versions, which could wrongly decide that the direct start had failed on this PC
+        // (v1: a timer; v3: a mark left on the key by another PC)
+        foreach (var old in new[] { "menu", "essai", "demarrage-direct-impossible" })
         {
             try { File.Delete(Path.Combine(state, old)); }
             catch (Exception) { }
@@ -170,7 +172,8 @@ static class DemarrerUbuntu
             MarkState mark = MarkState.Other;
             try { mark = ReadMark(part.Disk); }
             catch (Exception e) { log.AppendLine("mark not readable: " + e.Message); }
-            if (mark == MarkState.Attempt)
+            log.AppendLine("mark: " + mark);
+            if (mark == MarkState.ThisPc)
             {
                 if (!test)
                 {
@@ -185,9 +188,9 @@ static class DemarrerUbuntu
                 return Ready;
             SetVar(string.Format("Boot{0:X4}", number), option);
             SetVar("BootNext", BitConverter.GetBytes((ushort)number));
-            if (mark == MarkState.Empty)
+            if (mark == MarkState.Empty || mark == MarkState.OtherPc)
             {
-                try { LastSector(part.Disk, Mark); }
+                try { LastSector(part.Disk, ThisPcMark()); }
                 catch (Exception) { }
             }
             return Ready;
@@ -308,16 +311,31 @@ static class DemarrerUbuntu
     }
 
     // ---- "did Ubuntu start?" mark --------------------------------------------------------------------
-    // Just before restarting onto the key, "LILA-ATTEMPT" goes into the key's last sector (unused: the
-    // hidden persistence ends before it). Ubuntu erases it as soon as it starts (lila-demarrage-ok.service).
+    // Just before restarting onto the key, "LILA-ATTEMPT <this PC's id>" goes into the key's last sector
+    // (unused: the hidden persistence ends before it). Ubuntu erases it as soon as it starts
+    // (lila-demarrage-ok.service, which only looks at "LILA-ATTEMPT"). The mark travels with the key: one
+    // left by another PC says nothing about this one and is simply replaced.
     static readonly byte[] Mark = Encoding.ASCII.GetBytes("LILA-ATTEMPT");
-    enum MarkState { Empty, Attempt, Other }
+    enum MarkState { Empty, ThisPc, OtherPc, Other }
+
+    static byte[] ThisPcMark()
+    {
+        string id = null;
+        try
+        {
+            using (var hklm = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64))
+            using (var k = hklm.OpenSubKey(@"SOFTWARE\Microsoft\Cryptography"))
+                id = k == null ? null : k.GetValue("MachineGuid") as string;
+        }
+        catch (Exception) { }
+        return Encoding.ASCII.GetBytes("LILA-ATTEMPT " + (id ?? Environment.MachineName) + "\0");
+    }
 
     static MarkState ReadMark(uint disk)
     {
         byte[] sector = LastSector(disk, null);
         if (IndexOf(sector, Mark) == 0)
-            return MarkState.Attempt;
+            return IndexOf(sector, ThisPcMark()) == 0 ? MarkState.ThisPc : MarkState.OtherPc;
         foreach (byte b in sector)
             if (b != 0)
                 return MarkState.Other;  // unknown content: never overwritten
@@ -364,7 +382,9 @@ static class DemarrerUbuntu
         byte[] before = LastSector(disk, null);
         log.AppendLine("mark before: " + ReadMark(disk));
         LastSector(disk, Mark);
-        log.AppendLine("mark after writing: " + ReadMark(disk));
+        log.AppendLine("mark of another PC (v3, no id): " + ReadMark(disk));
+        LastSector(disk, ThisPcMark());
+        log.AppendLine("mark of this PC: " + ReadMark(disk) + " (" + Encoding.ASCII.GetString(ThisPcMark()).TrimEnd('\0') + ")");
         LastSector(disk, before);
         log.AppendLine("restored: " + (Hex(LastSector(disk, null)) == Hex(before)));
     }
