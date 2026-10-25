@@ -1,0 +1,5 @@
+*.log
+!captest/captest.log
+plan_*/
+data.bin
+key_hashes.json

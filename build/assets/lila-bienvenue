@@ -1,0 +1,18 @@
+#!/bin/bash
+# Runs at each login of the live session user.
+# - removes the "Install Ubuntu" icon that casper copies to the desktop at every boot
+# - shows the welcome message once, on the very first login
+
+rm -f "$HOME"/Desktop/ubuntu-desktop-bootstrap*.desktop "$HOME"/Bureau/ubuntu-desktop-bootstrap*.desktop
+# casper creates an English ~/Desktop for that icon; the French desktop folder is ~/Bureau
+[ "$(xdg-user-dir DESKTOP)" != "$HOME/Desktop" ] && rmdir "$HOME/Desktop" 2>/dev/null
+
+MARK="$HOME/.config/lila/bienvenue-vue"
+[ -e "$MARK" ] && exit 0
+
+sleep 6  # let the desktop settle first
+zenity --info --title="Bienvenue Lila" --width=560 \
+       --ok-label="C'est parti !" \
+       --text="$(cat /usr/local/share/lila/bienvenue.markup)" || true
+
+mkdir -p "$(dirname "$MARK")" && touch "$MARK"

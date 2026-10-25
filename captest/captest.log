@@ -1,0 +1,233 @@
+17:55:24 START free=122.97 GB, testing 122.91 GB
+17:55:34 WRITE 1/115 files, 1.1 GB, 105.7 MB/s
+17:55:44 WRITE 2/115 files, 2.1 GB, 109.3 MB/s
+17:55:53 WRITE 3/115 files, 3.2 GB, 109.4 MB/s
+17:56:02 WRITE 4/115 files, 4.3 GB, 112.0 MB/s
+17:56:10 WRITE 5/115 files, 5.4 GB, 115.7 MB/s
+17:56:26 WRITE 6/115 files, 6.4 GB, 103.3 MB/s
+17:56:45 WRITE 7/115 files, 7.5 GB, 92.9 MB/s
+17:57:03 WRITE 8/115 files, 8.6 GB, 86.7 MB/s
+17:57:22 WRITE 9/115 files, 9.7 GB, 82.0 MB/s
+17:57:40 WRITE 10/115 files, 10.7 GB, 79.2 MB/s
+17:57:56 WRITE 11/115 files, 11.8 GB, 77.6 MB/s
+17:58:14 WRITE 12/115 files, 12.9 GB, 75.6 MB/s
+17:58:31 WRITE 13/115 files, 14.0 GB, 74.5 MB/s
+17:58:50 WRITE 14/115 files, 15.0 GB, 72.9 MB/s
+17:59:08 WRITE 15/115 files, 16.1 GB, 71.8 MB/s
+17:59:28 WRITE 16/115 files, 17.2 GB, 70.5 MB/s
+17:59:46 WRITE 17/115 files, 18.3 GB, 69.8 MB/s
+18:00:04 WRITE 18/115 files, 19.3 GB, 69.1 MB/s
+18:00:23 WRITE 19/115 files, 20.4 GB, 68.3 MB/s
+18:00:42 WRITE 20/115 files, 21.5 GB, 67.5 MB/s
+18:01:00 WRITE 21/115 files, 22.5 GB, 67.1 MB/s
+18:01:19 WRITE 22/115 files, 23.6 GB, 66.5 MB/s
+18:01:39 WRITE 23/115 files, 24.7 GB, 65.9 MB/s
+18:01:58 WRITE 24/115 files, 25.8 GB, 65.4 MB/s
+18:02:17 WRITE 25/115 files, 26.8 GB, 65.0 MB/s
+18:02:35 WRITE 26/115 files, 27.9 GB, 64.8 MB/s
+18:02:53 WRITE 27/115 files, 29.0 GB, 64.6 MB/s
+18:03:12 WRITE 28/115 files, 30.1 GB, 64.2 MB/s
+18:03:32 WRITE 29/115 files, 31.1 GB, 63.8 MB/s
+18:03:51 WRITE 30/115 files, 32.2 GB, 63.5 MB/s
+18:04:09 WRITE 31/115 files, 33.3 GB, 63.5 MB/s
+18:04:26 WRITE 32/115 files, 34.4 GB, 63.4 MB/s
+18:04:46 WRITE 33/115 files, 35.4 GB, 63.1 MB/s
+18:05:05 WRITE 34/115 files, 36.5 GB, 62.9 MB/s
+18:05:23 WRITE 35/115 files, 37.6 GB, 62.8 MB/s
+18:05:42 WRITE 36/115 files, 38.7 GB, 62.6 MB/s
+18:06:01 WRITE 37/115 files, 39.7 GB, 62.4 MB/s
+18:06:19 WRITE 38/115 files, 40.8 GB, 62.3 MB/s
+18:06:37 WRITE 39/115 files, 41.9 GB, 62.2 MB/s
+18:06:55 WRITE 40/115 files, 42.9 GB, 62.1 MB/s
+18:07:14 WRITE 41/115 files, 44.0 GB, 62.0 MB/s
+18:07:33 WRITE 42/115 files, 45.1 GB, 61.9 MB/s
+18:07:51 WRITE 43/115 files, 46.2 GB, 61.8 MB/s
+18:08:08 WRITE 44/115 files, 47.2 GB, 61.8 MB/s
+18:08:26 WRITE 45/115 files, 48.3 GB, 61.8 MB/s
+18:08:45 WRITE 46/115 files, 49.4 GB, 61.7 MB/s
+18:09:04 WRITE 47/115 files, 50.5 GB, 61.6 MB/s
+18:09:22 WRITE 48/115 files, 51.5 GB, 61.5 MB/s
+18:09:41 WRITE 49/115 files, 52.6 GB, 61.4 MB/s
+18:09:58 WRITE 50/115 files, 53.7 GB, 61.4 MB/s
+18:10:17 WRITE 51/115 files, 54.8 GB, 61.3 MB/s
+18:10:36 WRITE 52/115 files, 55.8 GB, 61.2 MB/s
+18:10:56 WRITE 53/115 files, 56.9 GB, 61.1 MB/s
+18:11:14 WRITE 54/115 files, 58.0 GB, 61.0 MB/s
+18:11:33 WRITE 55/115 files, 59.1 GB, 60.9 MB/s
+18:11:50 WRITE 56/115 files, 60.1 GB, 61.0 MB/s
+18:12:09 WRITE 57/115 files, 61.2 GB, 60.9 MB/s
+18:12:28 WRITE 58/115 files, 62.3 GB, 60.8 MB/s
+18:12:45 WRITE 59/115 files, 63.4 GB, 60.9 MB/s
+18:13:04 WRITE 60/115 files, 64.4 GB, 60.8 MB/s
+18:13:21 WRITE 61/115 files, 65.5 GB, 60.8 MB/s
+18:13:40 WRITE 62/115 files, 66.6 GB, 60.8 MB/s
+18:13:57 WRITE 63/115 files, 67.6 GB, 60.8 MB/s
+18:14:15 WRITE 64/115 files, 68.7 GB, 60.7 MB/s
+18:14:34 WRITE 65/115 files, 69.8 GB, 60.7 MB/s
+18:14:53 WRITE 66/115 files, 70.9 GB, 60.6 MB/s
+18:15:10 WRITE 67/115 files, 71.9 GB, 60.6 MB/s
+18:15:29 WRITE 68/115 files, 73.0 GB, 60.6 MB/s
+18:15:45 WRITE 69/115 files, 74.1 GB, 60.7 MB/s
+18:16:04 WRITE 70/115 files, 75.2 GB, 60.6 MB/s
+18:16:21 WRITE 71/115 files, 76.2 GB, 60.7 MB/s
+18:16:39 WRITE 72/115 files, 77.3 GB, 60.6 MB/s
+18:16:58 WRITE 73/115 files, 78.4 GB, 60.6 MB/s
+18:17:15 WRITE 74/115 files, 79.5 GB, 60.6 MB/s
+18:17:34 WRITE 75/115 files, 80.5 GB, 60.6 MB/s
+18:17:52 WRITE 76/115 files, 81.6 GB, 60.5 MB/s
+18:18:09 WRITE 77/115 files, 82.7 GB, 60.6 MB/s
+18:18:25 WRITE 78/115 files, 83.8 GB, 60.6 MB/s
+18:18:45 WRITE 79/115 files, 84.8 GB, 60.5 MB/s
+18:19:04 WRITE 80/115 files, 85.9 GB, 60.5 MB/s
+18:19:20 WRITE 81/115 files, 87.0 GB, 60.5 MB/s
+18:19:38 WRITE 82/115 files, 88.0 GB, 60.6 MB/s
+18:19:56 WRITE 83/115 files, 89.1 GB, 60.5 MB/s
+18:20:14 WRITE 84/115 files, 90.2 GB, 60.5 MB/s
+18:20:31 WRITE 85/115 files, 91.3 GB, 60.5 MB/s
+18:20:49 WRITE 86/115 files, 92.3 GB, 60.6 MB/s
+18:21:07 WRITE 87/115 files, 93.4 GB, 60.5 MB/s
+18:21:28 WRITE 88/115 files, 94.5 GB, 60.4 MB/s
+18:21:47 WRITE 89/115 files, 95.6 GB, 60.4 MB/s
+18:22:05 WRITE 90/115 files, 96.6 GB, 60.3 MB/s
+18:24:01 WRITE 91/115 files, 97.7 GB, 56.9 MB/s
+18:24:34 WRITE 92/115 files, 98.8 GB, 56.4 MB/s
+18:24:52 WRITE 93/115 files, 99.9 GB, 56.5 MB/s
+18:25:10 WRITE 94/115 files, 100.9 GB, 56.5 MB/s
+18:25:29 WRITE 95/115 files, 102.0 GB, 56.5 MB/s
+18:25:49 WRITE 96/115 files, 103.1 GB, 56.5 MB/s
+18:26:10 WRITE 97/115 files, 104.2 GB, 56.4 MB/s
+18:26:31 WRITE 98/115 files, 105.2 GB, 56.4 MB/s
+18:26:51 WRITE 99/115 files, 106.3 GB, 56.3 MB/s
+18:27:10 WRITE 100/115 files, 107.4 GB, 56.3 MB/s
+18:27:30 WRITE 101/115 files, 108.4 GB, 56.3 MB/s
+18:27:50 WRITE 102/115 files, 109.5 GB, 56.3 MB/s
+18:28:10 WRITE 103/115 files, 110.6 GB, 56.2 MB/s
+18:28:29 WRITE 104/115 files, 111.7 GB, 56.2 MB/s
+18:28:47 WRITE 105/115 files, 112.7 GB, 56.3 MB/s
+18:29:06 WRITE 106/115 files, 113.8 GB, 56.3 MB/s
+18:29:25 WRITE 107/115 files, 114.9 GB, 56.3 MB/s
+18:29:45 WRITE 108/115 files, 116.0 GB, 56.3 MB/s
+18:30:05 WRITE 109/115 files, 117.0 GB, 56.2 MB/s
+18:30:26 WRITE 110/115 files, 118.1 GB, 56.2 MB/s
+18:30:46 WRITE 111/115 files, 119.2 GB, 56.2 MB/s
+18:31:04 WRITE 112/115 files, 120.3 GB, 56.2 MB/s
+18:31:22 WRITE 113/115 files, 121.3 GB, 56.2 MB/s
+18:31:40 WRITE 114/115 files, 122.4 GB, 56.3 MB/s
+18:31:49 WRITE 115/115 files, 122.9 GB, 56.3 MB/s
+18:31:53 VERIFY 1/115 files, 1.1 GB, 261.8 MB/s, bad sectors 0
+18:31:58 VERIFY 2/115 files, 2.1 GB, 223.9 MB/s, bad sectors 0
+18:32:04 VERIFY 3/115 files, 3.2 GB, 212.9 MB/s, bad sectors 0
+18:32:09 VERIFY 4/115 files, 4.3 GB, 213.0 MB/s, bad sectors 0
+18:32:15 VERIFY 5/115 files, 5.4 GB, 207.6 MB/s, bad sectors 0
+18:32:20 VERIFY 6/115 files, 6.4 GB, 205.9 MB/s, bad sectors 0
+18:32:25 VERIFY 7/115 files, 7.5 GB, 207.0 MB/s, bad sectors 0
+18:32:30 VERIFY 8/115 files, 8.6 GB, 206.9 MB/s, bad sectors 0
+18:32:35 VERIFY 9/115 files, 9.7 GB, 206.6 MB/s, bad sectors 0
+18:32:41 VERIFY 10/115 files, 10.7 GB, 205.7 MB/s, bad sectors 0
+18:32:46 VERIFY 11/115 files, 11.8 GB, 205.0 MB/s, bad sectors 0
+18:32:52 VERIFY 12/115 files, 12.9 GB, 204.5 MB/s, bad sectors 0
+18:32:57 VERIFY 13/115 files, 14.0 GB, 204.1 MB/s, bad sectors 0
+18:33:02 VERIFY 14/115 files, 15.0 GB, 204.1 MB/s, bad sectors 0
+18:33:07 VERIFY 15/115 files, 16.1 GB, 204.4 MB/s, bad sectors 0
+18:33:13 VERIFY 16/115 files, 17.2 GB, 203.6 MB/s, bad sectors 0
+18:33:18 VERIFY 17/115 files, 18.3 GB, 203.3 MB/s, bad sectors 0
+18:33:24 VERIFY 18/115 files, 19.3 GB, 203.0 MB/s, bad sectors 0
+18:33:29 VERIFY 19/115 files, 20.4 GB, 202.8 MB/s, bad sectors 0
+18:33:35 VERIFY 20/115 files, 21.5 GB, 202.7 MB/s, bad sectors 0
+18:33:39 VERIFY 21/115 files, 22.5 GB, 204.1 MB/s, bad sectors 0
+18:33:44 VERIFY 22/115 files, 23.6 GB, 204.3 MB/s, bad sectors 0
+18:33:50 VERIFY 23/115 files, 24.7 GB, 204.4 MB/s, bad sectors 0
+18:33:55 VERIFY 24/115 files, 25.8 GB, 204.7 MB/s, bad sectors 0
+18:34:00 VERIFY 25/115 files, 26.8 GB, 204.6 MB/s, bad sectors 0
+18:34:05 VERIFY 26/115 files, 27.9 GB, 204.4 MB/s, bad sectors 0
+18:34:11 VERIFY 27/115 files, 29.0 GB, 204.4 MB/s, bad sectors 0
+18:34:15 VERIFY 28/115 files, 30.1 GB, 204.9 MB/s, bad sectors 0
+18:34:20 VERIFY 29/115 files, 31.1 GB, 206.0 MB/s, bad sectors 0
+18:34:25 VERIFY 30/115 files, 32.2 GB, 206.7 MB/s, bad sectors 0
+18:34:30 VERIFY 31/115 files, 33.3 GB, 206.6 MB/s, bad sectors 0
+18:34:35 VERIFY 32/115 files, 34.4 GB, 207.0 MB/s, bad sectors 0
+18:34:40 VERIFY 33/115 files, 35.4 GB, 207.2 MB/s, bad sectors 0
+18:34:45 VERIFY 34/115 files, 36.5 GB, 207.6 MB/s, bad sectors 0
+18:34:50 VERIFY 35/115 files, 37.6 GB, 207.8 MB/s, bad sectors 0
+18:34:55 VERIFY 36/115 files, 38.7 GB, 207.6 MB/s, bad sectors 0
+18:35:00 VERIFY 37/115 files, 39.7 GB, 207.9 MB/s, bad sectors 0
+18:35:04 VERIFY 38/115 files, 40.8 GB, 208.6 MB/s, bad sectors 0
+18:35:08 VERIFY 39/115 files, 41.9 GB, 209.6 MB/s, bad sectors 0
+18:35:12 VERIFY 40/115 files, 42.9 GB, 210.7 MB/s, bad sectors 0
+18:35:17 VERIFY 41/115 files, 44.0 GB, 211.6 MB/s, bad sectors 0
+18:35:21 VERIFY 42/115 files, 45.1 GB, 212.4 MB/s, bad sectors 0
+18:35:26 VERIFY 43/115 files, 46.2 GB, 212.9 MB/s, bad sectors 0
+18:35:30 VERIFY 44/115 files, 47.2 GB, 213.5 MB/s, bad sectors 0
+18:35:35 VERIFY 45/115 files, 48.3 GB, 213.8 MB/s, bad sectors 0
+18:35:39 VERIFY 46/115 files, 49.4 GB, 214.2 MB/s, bad sectors 0
+18:35:44 VERIFY 47/115 files, 50.5 GB, 214.5 MB/s, bad sectors 0
+18:35:49 VERIFY 48/115 files, 51.5 GB, 214.7 MB/s, bad sectors 0
+18:35:54 VERIFY 49/115 files, 52.6 GB, 214.8 MB/s, bad sectors 0
+18:35:58 VERIFY 50/115 files, 53.7 GB, 215.3 MB/s, bad sectors 0
+18:36:03 VERIFY 51/115 files, 54.8 GB, 215.6 MB/s, bad sectors 0
+18:36:07 VERIFY 52/115 files, 55.8 GB, 215.8 MB/s, bad sectors 0
+18:36:12 VERIFY 53/115 files, 56.9 GB, 216.2 MB/s, bad sectors 0
+18:36:17 VERIFY 54/115 files, 58.0 GB, 216.5 MB/s, bad sectors 0
+18:36:21 VERIFY 55/115 files, 59.1 GB, 216.6 MB/s, bad sectors 0
+18:36:26 VERIFY 56/115 files, 60.1 GB, 216.8 MB/s, bad sectors 0
+18:36:31 VERIFY 57/115 files, 61.2 GB, 217.0 MB/s, bad sectors 0
+18:36:35 VERIFY 58/115 files, 62.3 GB, 217.2 MB/s, bad sectors 0
+18:36:40 VERIFY 59/115 files, 63.4 GB, 217.3 MB/s, bad sectors 0
+18:36:45 VERIFY 60/115 files, 64.4 GB, 217.6 MB/s, bad sectors 0
+18:36:49 VERIFY 61/115 files, 65.5 GB, 217.8 MB/s, bad sectors 0
+18:36:54 VERIFY 62/115 files, 66.6 GB, 218.0 MB/s, bad sectors 0
+18:36:59 VERIFY 63/115 files, 67.6 GB, 218.2 MB/s, bad sectors 0
+18:37:03 VERIFY 64/115 files, 68.7 GB, 218.4 MB/s, bad sectors 0
+18:37:08 VERIFY 65/115 files, 69.8 GB, 218.6 MB/s, bad sectors 0
+18:37:12 VERIFY 66/115 files, 70.9 GB, 218.9 MB/s, bad sectors 0
+18:37:16 VERIFY 67/115 files, 71.9 GB, 219.8 MB/s, bad sectors 0
+18:37:20 VERIFY 68/115 files, 73.0 GB, 220.4 MB/s, bad sectors 0
+18:37:24 VERIFY 69/115 files, 74.1 GB, 221.1 MB/s, bad sectors 0
+18:37:28 VERIFY 70/115 files, 75.2 GB, 221.7 MB/s, bad sectors 0
+18:37:32 VERIFY 71/115 files, 76.2 GB, 222.3 MB/s, bad sectors 0
+18:37:35 VERIFY 72/115 files, 77.3 GB, 223.0 MB/s, bad sectors 0
+18:37:39 VERIFY 73/115 files, 78.4 GB, 223.5 MB/s, bad sectors 0
+18:37:43 VERIFY 74/115 files, 79.5 GB, 224.1 MB/s, bad sectors 0
+18:37:48 VERIFY 75/115 files, 80.5 GB, 224.3 MB/s, bad sectors 0
+18:37:52 VERIFY 76/115 files, 81.6 GB, 224.9 MB/s, bad sectors 0
+18:37:55 VERIFY 77/115 files, 82.7 GB, 225.5 MB/s, bad sectors 0
+18:37:59 VERIFY 78/115 files, 83.8 GB, 226.0 MB/s, bad sectors 0
+18:38:03 VERIFY 79/115 files, 84.8 GB, 226.5 MB/s, bad sectors 0
+18:38:07 VERIFY 80/115 files, 85.9 GB, 226.8 MB/s, bad sectors 0
+18:38:11 VERIFY 81/115 files, 87.0 GB, 227.3 MB/s, bad sectors 0
+18:38:16 VERIFY 82/115 files, 88.0 GB, 227.4 MB/s, bad sectors 0
+18:38:20 VERIFY 83/115 files, 89.1 GB, 228.0 MB/s, bad sectors 0
+18:38:23 VERIFY 84/115 files, 90.2 GB, 228.5 MB/s, bad sectors 0
+18:38:27 VERIFY 85/115 files, 91.3 GB, 229.0 MB/s, bad sectors 0
+18:38:31 VERIFY 86/115 files, 92.3 GB, 229.3 MB/s, bad sectors 0
+18:38:35 VERIFY 87/115 files, 93.4 GB, 229.9 MB/s, bad sectors 0
+18:38:39 VERIFY 88/115 files, 94.5 GB, 230.4 MB/s, bad sectors 0
+18:38:42 VERIFY 89/115 files, 95.6 GB, 230.9 MB/s, bad sectors 0
+18:38:46 VERIFY 90/115 files, 96.6 GB, 231.5 MB/s, bad sectors 0
+18:38:50 VERIFY 91/115 files, 97.7 GB, 232.1 MB/s, bad sectors 0
+18:38:53 VERIFY 92/115 files, 98.8 GB, 232.6 MB/s, bad sectors 0
+18:38:57 VERIFY 93/115 files, 99.9 GB, 233.0 MB/s, bad sectors 0
+18:39:01 VERIFY 94/115 files, 100.9 GB, 233.5 MB/s, bad sectors 0
+18:39:05 VERIFY 95/115 files, 102.0 GB, 234.0 MB/s, bad sectors 0
+18:39:08 VERIFY 96/115 files, 103.1 GB, 234.4 MB/s, bad sectors 0
+18:39:12 VERIFY 97/115 files, 104.2 GB, 234.9 MB/s, bad sectors 0
+18:39:16 VERIFY 98/115 files, 105.2 GB, 235.4 MB/s, bad sectors 0
+18:39:19 VERIFY 99/115 files, 106.3 GB, 236.0 MB/s, bad sectors 0
+18:39:23 VERIFY 100/115 files, 107.4 GB, 236.4 MB/s, bad sectors 0
+18:39:27 VERIFY 101/115 files, 108.4 GB, 236.8 MB/s, bad sectors 0
+18:39:30 VERIFY 102/115 files, 109.5 GB, 237.2 MB/s, bad sectors 0
+18:39:34 VERIFY 103/115 files, 110.6 GB, 237.6 MB/s, bad sectors 0
+18:39:38 VERIFY 104/115 files, 111.7 GB, 238.0 MB/s, bad sectors 0
+18:39:42 VERIFY 105/115 files, 112.7 GB, 238.4 MB/s, bad sectors 0
+18:39:45 VERIFY 106/115 files, 113.8 GB, 238.7 MB/s, bad sectors 0
+18:39:49 VERIFY 107/115 files, 114.9 GB, 239.1 MB/s, bad sectors 0
+18:39:53 VERIFY 108/115 files, 116.0 GB, 239.6 MB/s, bad sectors 0
+18:39:56 VERIFY 109/115 files, 117.0 GB, 239.9 MB/s, bad sectors 0
+18:40:00 VERIFY 110/115 files, 118.1 GB, 240.4 MB/s, bad sectors 0
+18:40:04 VERIFY 111/115 files, 119.2 GB, 240.8 MB/s, bad sectors 0
+18:40:08 VERIFY 112/115 files, 120.3 GB, 241.1 MB/s, bad sectors 0
+18:40:11 VERIFY 113/115 files, 121.3 GB, 241.3 MB/s, bad sectors 0
+18:40:15 VERIFY 114/115 files, 122.4 GB, 241.5 MB/s, bad sectors 0
+18:40:17 VERIFY 115/115 files, 122.9 GB, 241.7 MB/s, bad sectors 0
+18:40:17 RESULT {"tested_GB": 122.91, "write_MBps": 56.3, "read_MBps": 241.7, "bad_sectors": 0, "first_bad_offset": null}
+18:40:32 CLEANED test files removed

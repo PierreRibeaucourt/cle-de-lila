@@ -1,0 +1,39 @@
+# GRUB theme for Lila's key. Under Secure Boot, Ubuntu's GRUB only allows its built-in
+# font (GNU Unifont 16), so the big "Bienvenue Lila" title is drawn into fond.png.
+title-text: ""
+desktop-image: "fond.png"
+desktop-image-scale-method: "crop"
+desktop-color: "#2c001e"
+terminal-font: "GNU Unifont Regular 16"
+message-font: "GNU Unifont Regular 16"
+message-color: "#cccccc"
+
++ boot_menu {
+    left = 30%
+    top = 48%
+    width = 40%
+    height = 80
+    item_font = "GNU Unifont Regular 16"
+    selected_item_font = "GNU Unifont Regular 16"
+    item_color = "#9a8a96"
+    selected_item_color = "#ff7a3d"
+    item_height = 26
+    item_padding = 0
+    item_spacing = 10
+    icon_width = 0
+    icon_height = 0
+    item_icon_space = 0
+    scrollbar = false
+}
+
++ label {
+    id = "__timeout__"
+    left = 0
+    top = 70%
+    width = 100%
+    height = 20
+    align = "center"
+    font = "GNU Unifont Regular 16"
+    color = "#9a8a96"
+    text = "Démarrage automatique dans %d s"
+}

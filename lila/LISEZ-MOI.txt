@@ -1,0 +1,25 @@
+﻿Joyeux Noël Lila ! 🎄
+
+Cette clé, c'est ton Linux de poche : un Ubuntu complet que tu peux lancer sur n'importe quel PC, sans rien toucher à son Windows.
+
+CE QUI EST DÉJÀ INSTALLÉ
+•  Pour coder : VS Code, Python, C/C++ et Git
+•  Pour l'électronique : KiCad (schémas et circuits imprimés), PulseView (analyseur logique), Minicom (port série) et de quoi programmer tes microcontrôleurs (STM32, ESP32…)
+•  Pour le réseau : Wireshark
+
+Il te manque un logiciel ? Installe-le depuis le Centre d'applications : il restera là.
+
+TOUT EST GARDÉ
+Tes fichiers, tes réglages et tes logiciels sont conservés d'une fois sur l'autre. Range tes projets dans le dossier LILA : c'est aussi le lecteur que tu vois sous Windows quand tu branches la clé.
+
+POUR DÉMARRER DESSUS
+Sous Windows, double-clique sur « Démarrer sur Ubuntu » dans la clé et réponds « Oui » : le PC redémarre directement dessus.
+Sinon, appuie sur F12, F9 ou Échap juste à l'allumage du PC et choisis la ligne avec « USB ».
+Quelques PC très verrouillés (certains Lenovo, par exemple) demandent d'autoriser Linux une seule fois dans leur BIOS : « Démarrer sur Ubuntu » t'explique alors comment faire.
+
+DEUX RÈGLES D'OR
+1. Éteins toujours Ubuntu avant de retirer la clé.
+2. Mets ton code sur GitHub : une clé, ça se perd.
+
+Amuse-toi bien !
+Pierre, ton grand frère qui t'aime <3

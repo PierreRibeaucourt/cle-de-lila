@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mémo électronique &amp; Linux</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm 12mm; }
+  :root { --ink: #1d2433; --muted: #5b6474; --line: #d9dee7; --accent: #c2410c; --soft: #f5f7fa; }
+  * { box-sizing: border-box; }
+  body { font: 8.6pt/1.35 "Segoe UI", system-ui, sans-serif; color: var(--ink); margin: 0; background: #fff; }
+  h1 { font-size: 17pt; margin: 0 0 1mm; letter-spacing: -.2px; }
+  h1 span { color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 4mm; }
+  h2 { font-size: 10.5pt; margin: 0 0 1.5mm; padding-bottom: 1mm; border-bottom: 1.5px solid var(--accent); }
+  h3 { font-size: 8.8pt; margin: 2.5mm 0 1mm; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7mm; align-items: start; }
+  section { break-inside: avoid; margin-bottom: 4.5mm; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 1.5mm; }
+  th, td { border: 1px solid var(--line); padding: .6mm 1.4mm; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8pt; }
+  .cmds { border-top: 1px solid var(--line); margin-bottom: 1.5mm; }
+  .cmds div { border-bottom: 1px solid var(--line); padding: .8mm 0 .9mm; }
+  .cmds > div > code { display: block; font-weight: 600; overflow-wrap: anywhere; }
+  .cmds span { color: var(--muted); }
+  .block { background: var(--soft); border: 1px solid var(--line); padding: 1.2mm 1.6mm; margin: 0 0 1mm; overflow-wrap: anywhere; }
+  .note { color: var(--muted); font-size: 7.8pt; margin: 0 0 1mm; }
+  .warn { border-left: 3px solid var(--accent); background: #fff7ed; padding: 1mm 2mm; margin: 1mm 0 1.5mm; font-size: 8pt; }
+  .pins td:nth-child(odd) { width: 9%; font-weight: 600; text-align: center; }
+  .pagebreak { break-before: page; }
+  .colors td { text-align: center; padding: .5mm .3mm; white-space: nowrap; font-size: 7.6pt; }
+  .sw { display: inline-block; width: 2.6mm; height: 2.6mm; border: 1px solid #888; vertical-align: -.3mm; margin-right: .5mm; }
+  footer { margin-top: 6mm; color: var(--accent); font-size: 9pt; font-weight: 600; text-align: right; }
+</style>
+</head>
+<body>
+
+<h1>Mémo <span>électronique &amp; Linux</span></h1>
+<p class="sub">Les commandes et brochages qu'on cherche tout le temps en TP, réunis en deux pages.</p>
+
+<div class="cols">
+<div>
+
+<section>
+<h2>Trouver et parler à un appareil</h2>
+<div class="cmds">
+<div><code>dmesg -w</code><span>Affiche en direct ce que voit le système quand tu branches quelque chose (Ctrl+C pour arrêter)</span></div>
+<div><code>lsusb</code><span>Liste les appareils USB avec leur identifiant fabricant:produit</span></div>
+<div><code>ls /dev/ttyUSB* /dev/ttyACM*</code><span>Trouve les ports série (adaptateurs USB-série, Arduino, ESP32…)</span></div>
+<div><code>serie</code><span>Raccourci prêt sur ta clé : ouvre /dev/ttyUSB0 à 115200 bauds</span></div>
+<div><code>minicom -D /dev/ttyUSB0 -b 115200</code><span>Terminal série. Quitter : Ctrl+A puis X</span></div>
+<div><code>screen /dev/ttyUSB0 115200</code><span>Terminal série minimal. Quitter : Ctrl+A puis K</span></div>
+<div><code>stty -F /dev/ttyUSB0 115200 raw -echo</code><span>Règle la vitesse d'un port série</span></div>
+<div><code>ip a</code><span>Tes adresses réseau (et <code>ping 1.1.1.1</code> pour tester la connexion)</span></div>
+<div><code>sudo apt install &lt;nom&gt;</code><span>Installe un logiciel, qui reste ensuite sur la clé</span></div>
+<div><code>man &lt;commande&gt;</code><span>Le manuel complet d'une commande (q pour quitter)</span></div>
+</div>
+</section>
+
+<section>
+<h2>Bus série : le câblage</h2>
+<table>
+<tr><th>Bus</th><th>Fils</th><th>À retenir</th></tr>
+<tr><td>UART</td><td>TX, RX, GND</td><td>TX de l'un → RX de l'autre (croisé). Masse commune. Vitesses courantes : 9600, 115200</td></tr>
+<tr><td>I²C</td><td>SDA, SCL, GND</td><td>Résistances de tirage au + (≈ 4,7 kΩ). Adresses sur 7 bits</td></tr>
+<tr><td>SPI</td><td>SCK, MOSI, MISO, CS</td><td>Un fil CS par esclave. Nouveaux noms : SDO/SDI ou COPI/CIPO</td></tr>
+</table>
+<div class="warn">Vérifie toujours les niveaux : une broche 3,3 V n'aime pas le 5 V, et le vrai RS-232 (prise DB9) monte à ±12 V. Jamais en direct sur un microcontrôleur.</div>
+</section>
+
+</div>
+<div>
+
+<section>
+<h2>Programmer un microcontrôleur</h2>
+<h3>ESP32 / ESP8266 (esptool)</h3>
+<div class="cmds">
+<div><code>esptool --port /dev/ttyUSB0 chip_id</code><span>Identifie la puce</span></div>
+<div><code>esptool --port /dev/ttyUSB0 write_flash 0x0 firmware.bin</code><span>Écrit un firmware</span></div>
+<div><code>esptool --port /dev/ttyUSB0 erase_flash</code><span>Efface toute la flash</span></div>
+</div>
+<h3>STM32 avec sonde ST-Link (OpenOCD)</h3>
+<p class="mono block">openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program firmware.elf verify reset exit"</p>
+<p class="note">Remplace <code>stm32f4x</code> par la famille de ta puce (<code>stm32f1x</code>, <code>stm32l4x</code>…). La liste : <code>ls /usr/share/openocd/scripts/target</code></p>
+<h3>Mode DFU par USB (dfu-util)</h3>
+<div class="cmds">
+<div><code>dfu-util -l</code><span>Liste les appareils en mode DFU</span></div>
+<div><code>dfu-util -a 0 -s 0x08000000:leave -D firmware.bin</code><span>Flashe un STM32 puis le redémarre</span></div>
+</div>
+<h3>Analyseur logique (PulseView)</h3>
+<p>Lance <b>PulseView</b>, choisis ton analyseur (les petits analyseurs USB 8 voies à 24 MHz utilisent le pilote <i>fx2lafw</i>), lance une capture puis ajoute un décodeur : I²C, SPI, UART, 1-Wire…</p>
+</section>
+
+<section>
+<h2>Formules de base</h2>
+<table>
+<tr><td>Loi d'Ohm</td><td><b>U = R × I</b></td></tr>
+<tr><td>Puissance</td><td><b>P = U × I = R × I²</b></td></tr>
+<tr><td>Résistance d'une LED</td><td><b>R = (V<sub>alim</sub> − V<sub>LED</sub>) / I</b></td></tr>
+<tr><td>Pont diviseur</td><td><b>V<sub>s</sub> = V<sub>e</sub> × R2 / (R1 + R2)</b></td></tr>
+<tr><td>Circuit RC</td><td><b>τ = R × C</b> (63 % en τ, ≈ 99 % en 5τ)</td></tr>
+<tr><td>Fréquence de coupure</td><td><b>f<sub>c</sub> = 1 / (2π × R × C)</b></td></tr>
+</table>
+<p class="note">Exemple LED rouge (≈ 2 V) sur 5 V à 10 mA : R = (5 − 2) / 0,01 = 300 Ω → prendre 330 Ω.</p>
+</section>
+
+<footer>Joyeux Noël 2026, Lila !</footer>
+</div>
+</div>
+
+<div class="pagebreak"></div>
+
+<div class="cols">
+<div>
+
+<section>
+<h2>Connecteurs de débogage ARM</h2>
+<h3>Cortex Debug, 10 broches au pas de 1,27 mm (SWD/JTAG)</h3>
+<table class="pins">
+<tr><td>1</td><td>VTref (tension de la carte)</td><td>2</td><td>SWDIO / TMS</td></tr>
+<tr><td>3</td><td>GND</td><td>4</td><td>SWCLK / TCK</td></tr>
+<tr><td>5</td><td>GND</td><td>6</td><td>SWO / TDO</td></tr>
+<tr><td>7</td><td>— (détrompeur)</td><td>8</td><td>NC / TDI</td></tr>
+<tr><td>9</td><td>GNDDetect (souvent NC)</td><td>10</td><td>nRESET</td></tr>
+</table>
+<h3>JTAG ARM standard, 20 broches au pas de 2,54 mm</h3>
+<table class="pins">
+<tr><td>1</td><td>VTref</td><td>2</td><td>NC (Vsupply)</td></tr>
+<tr><td>3</td><td>nTRST</td><td>4</td><td>GND</td></tr>
+<tr><td>5</td><td>TDI</td><td>6</td><td>GND</td></tr>
+<tr><td>7</td><td>TMS / SWDIO</td><td>8</td><td>GND</td></tr>
+<tr><td>9</td><td>TCK / SWCLK</td><td>10</td><td>GND</td></tr>
+<tr><td>11</td><td>RTCK</td><td>12</td><td>GND</td></tr>
+<tr><td>13</td><td>TDO / SWO</td><td>14</td><td>GND*</td></tr>
+<tr><td>15</td><td>nRESET (nSRST)</td><td>16</td><td>GND*</td></tr>
+<tr><td>17</td><td>DBGRQ (NC)</td><td>18</td><td>GND*</td></tr>
+<tr><td>19</td><td>NC (5 V sur certaines sondes)</td><td>20</td><td>GND*</td></tr>
+</table>
+<p class="note">* GND sur le standard ARM ; réservées sur certaines sondes (J-Link). En SWD, seules 1, 7, 9, 13, 15 et une masse servent. VTref sert à mesurer la tension de la carte, pas à l'alimenter.</p>
+</section>
+
+<section>
+<h2>USB</h2>
+<h3>USB 2.0 type A</h3>
+<table class="pins">
+<tr><td>1</td><td>VBUS +5 V (fil rouge)</td><td>2</td><td>D− (fil blanc)</td></tr>
+<tr><td>3</td><td>D+ (fil vert)</td><td>4</td><td>GND (fil noir)</td></tr>
+</table>
+<h3>USB-C (prise femelle)</h3>
+<table>
+<tr><th>Signal</th><th>Rangée A</th><th>Rangée B</th></tr>
+<tr><td>GND</td><td>A1, A12</td><td>B1, B12</td></tr>
+<tr><td>VBUS</td><td>A4, A9</td><td>B4, B9</td></tr>
+<tr><td>CC (configuration)</td><td>A5 = CC1</td><td>B5 = CC2</td></tr>
+<tr><td>USB 2.0 D+ / D−</td><td>A6 / A7</td><td>B6 / B7</td></tr>
+<tr><td>SBU</td><td>A8 = SBU1</td><td>B8 = SBU2</td></tr>
+<tr><td>USB 3 TX / RX</td><td>A2-A3 TX1, A10-A11 RX2</td><td>B2-B3 TX2, B10-B11 RX1</td></tr>
+</table>
+<div class="warn">Pour qu'un chargeur USB-C donne du 5 V à ta carte : une résistance de <b>5,1 kΩ</b> entre CC1 et GND, et une autre entre CC2 et GND. Sans elles, beaucoup de chargeurs ne fournissent rien.</div>
+</section>
+
+</div>
+<div>
+
+<section>
+<h2>Port série DB9 (RS-232, côté PC, mâle)</h2>
+<table class="pins">
+<tr><td>1</td><td>DCD</td><td>2</td><td>RxD (réception)</td></tr>
+<tr><td>3</td><td>TxD (émission)</td><td>4</td><td>DTR</td></tr>
+<tr><td>5</td><td>GND</td><td>6</td><td>DSR</td></tr>
+<tr><td>7</td><td>RTS</td><td>8</td><td>CTS</td></tr>
+<tr><td>9</td><td>RI</td><td></td><td></td></tr>
+</table>
+</section>
+
+<section>
+<h2>ARM Cortex-M : l'essentiel</h2>
+<table>
+<tr><td><b>R0–R3</b> arguments et retour · <b>R4–R11</b> à préserver · <b>R12</b> temporaire</td></tr>
+<tr><td><b>R13 = SP</b> pile (MSP/PSP) · <b>R14 = LR</b> adresse de retour · <b>R15 = PC</b> · <b>xPSR</b> drapeaux N Z C V</td></tr>
+<tr><td>Table des vecteurs : <code>0x00</code> pile initiale, <code>0x04</code> Reset_Handler. Exceptions : 2 NMI, 3 HardFault, 11 SVCall, 14 PendSV, 15 SysTick, 16+ interruptions</td></tr>
+</table>
+<table>
+<tr><th>Registre</th><th>Adresse</th><th>Rôle</th></tr>
+<tr><td>SysTick CTRL / LOAD / VAL</td><td><code>0xE000E010</code> / <code>…14</code> / <code>…18</code></td><td>Minuteur système</td></tr>
+<tr><td>NVIC ISER0 / ICER0</td><td><code>0xE000E100</code> / <code>0xE000E180</code></td><td>Activer / couper des IRQ</td></tr>
+<tr><td>NVIC IPR0</td><td><code>0xE000E400</code></td><td>Priorités des IRQ</td></tr>
+<tr><td>SCB CPUID</td><td><code>0xE000ED00</code></td><td>Identifiant du cœur</td></tr>
+<tr><td>SCB ICSR / VTOR</td><td><code>0xE000ED04</code> / <code>…08</code></td><td>État des exceptions / table des vecteurs</td></tr>
+<tr><td>SCB AIRCR</td><td><code>0xE000ED0C</code></td><td>Reset logiciel : écrire <code>0x05FA0004</code></td></tr>
+<tr><td>CFSR / HFSR</td><td><code>0xE000ED28</code> / <code>…2C</code></td><td>Cause d'un HardFault</td></tr>
+</table>
+<p class="note">Valeurs EXC_RETURN dans LR : <code>0xFFFFFFF9</code> retour avec MSP, <code>0xFFFFFFFD</code> avec PSP, <code>0xFFFFFFF1</code> vers une autre exception.</p>
+</section>
+
+<section>
+<h2>Lire la valeur d'un composant</h2>
+<h3>Résistances CMS</h3>
+<table>
+<tr><td>3 chiffres</td><td><code>103</code> = 10 × 10³ = <b>10 kΩ</b> · <code>472</code> = <b>4,7 kΩ</b></td></tr>
+<tr><td>4 chiffres</td><td><code>1002</code> = 100 × 10² = <b>10 kΩ</b> · <code>4701</code> = <b>4,7 kΩ</b></td></tr>
+<tr><td>Lettre R</td><td>R = virgule : <code>4R7</code> = <b>4,7 Ω</b> · <code>R10</code> = <b>0,1 Ω</b></td></tr>
+<tr><td>EIA-96</td><td>2 chiffres (code de la valeur dans la table E96) + lettre : Z ×0,001 · Y/R ×0,01 · X/S ×0,1 · A ×1 · B/H ×10 · C ×100 · D ×1k · E ×10k · F ×100k. Ex. <code>01C</code> = 100 × 100 = <b>10 kΩ</b></td></tr>
+</table>
+<h3>Condensateurs</h3>
+<p>Code en picofarads : <code>104</code> = 10 × 10⁴ pF = <b>100 nF</b> · <code>103</code> = <b>10 nF</b> · <code>222</code> = <b>2,2 nF</b></p>
+<h3>Code couleur (résistances traversantes)</h3>
+<table class="colors">
+<tr>
+<td><span class="sw" style="background:#000"></span>0</td>
+<td><span class="sw" style="background:#7b3f00"></span>1</td>
+<td><span class="sw" style="background:#d00"></span>2</td>
+<td><span class="sw" style="background:#f80"></span>3</td>
+<td><span class="sw" style="background:#fd0"></span>4</td>
+<td><span class="sw" style="background:#2a2"></span>5</td>
+<td><span class="sw" style="background:#22d"></span>6</td>
+<td><span class="sw" style="background:#82c"></span>7</td>
+<td><span class="sw" style="background:#888"></span>8</td>
+<td><span class="sw" style="background:#fff"></span>9</td>
+</tr>
+<tr><td>noir</td><td>marron</td><td>rouge</td><td>orange</td><td>jaune</td><td>vert</td><td>bleu</td><td>violet</td><td>gris</td><td>blanc</td></tr>
+</table>
+<p class="note">Bandes : chiffre, chiffre, multiplicateur (10<sup>n</sup>), tolérance (or ±5 %, argent ±10 %, marron ±1 %). Ex. jaune-violet-rouge-or = 47 × 10² = 4,7 kΩ ±5 %.</p>
+</section>
+
+</div>
+</div>
+
+</body>
+</html>

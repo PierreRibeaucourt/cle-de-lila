@@ -1,0 +1,10 @@
+[Unit]
+Description=Clé de Lila : signale à « Démarrer sur Ubuntu » (Windows) qu'Ubuntu a bien démarré
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/lila-demarrage-ok
+
+[Install]
+WantedBy=multi-user.target

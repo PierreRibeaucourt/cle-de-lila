@@ -1,0 +1,22 @@
+#!/bin/sh
+# Clé de Lila: tell "Démarrer sur Ubuntu.exe" (Windows) that Ubuntu did start.
+# Before restarting the PC onto the key, the program writes "LILA-ATTEMPT" in the last sector of the key
+# (unused). If that mark is still there the next time it runs, the PC went back to Windows instead, and the
+# program uses the Windows boot menu on that PC from then on. Ubuntu erases the mark at every start.
+start=$(sed -n 's/.*lila-persist=\([0-9]*\):.*/\1/p' /proc/cmdline)
+[ -n "$start" ] || exit 0
+# the key = the disk behind the loop device of the hidden persistence (set up by the initrd add-on)
+disk=
+for l in /sys/block/loop*/loop; do
+    if [ "$(cat $l/offset 2>/dev/null)" = "$((start * 512))" ]; then
+        disk=$(cat $l/backing_file)
+        break
+    fi
+done
+[ -b "$disk" ] || exit 0
+ss=$(blockdev --getss "$disk")
+last=$(( $(blockdev --getsize64 "$disk") / ss - 1 ))
+if [ "$(dd if="$disk" bs=$ss skip=$last count=1 iflag=direct status=none | head -c 12)" = "LILA-ATTEMPT" ]; then
+    dd if=/dev/zero of="$disk" bs=$ss seek=$last count=1 oflag=direct,sync conv=notrunc status=none
+    echo "mark erased on $disk"
+fi

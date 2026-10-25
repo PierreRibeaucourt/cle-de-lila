@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Bienvenue Lila
+Exec=/usr/local/bin/lila-bienvenue
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
