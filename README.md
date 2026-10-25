@@ -27,3 +27,13 @@ Ce dépôt contient la « recette » de la clé, pas la clé elle-même. La copi
 3. Si Windows propose quand même de **formater** pendant une écriture : toujours **Annuler**.
 
 Chaque démarrage d'Ubuntu modifie la zone cachée (et fait disparaître le message de bienvenue) : la remettre à neuf avec `19_sync_persist.py` avant d'offrir la clé, en ajoutant le dernier Mo (`30_add_tail.py`) pour effacer une éventuelle marque de démarrage.
+
+## Compatibilité testée
+
+| PC | Démarrage | Résultat |
+|---|---|---|
+| Lenovo Legion (BIOS Insyde, UEFI) | « Démarrer sur Ubuntu.exe » | OK, direct (après : partition de démarrage en premier) |
+| PC fixe MSI B250I Gaming Pro AC (BIOS AMI 2017, Legacy+UEFI) | « Démarrer sur Ubuntu.exe » | OK (après : clé hybride UEFI + BIOS) |
+| PC fixe de Pierre | « Démarrer sur Ubuntu.exe » | OK (après : marque de démarrage propre à chaque PC) |
+| Lenovo ThinkPad T16 Gen 5 (Secured-core) | — | bloqué par le Secure Boot du fabricant : le .exe explique l'option du BIOS à activer |
+| PC virtuel QEMU : UEFI + Secure Boot (OVMF), BIOS (SeaBIOS) | — | OK |
